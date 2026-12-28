@@ -20,7 +20,7 @@ Versenden Sie stets **denselben datierten, standardisierten Sourcing Brief** an 
 - **Elektrische Auslegung**: Nennkapazität (`kWh`), Nennspannung, C-Rate, BMS-/Wechselrichter-Schnittstellen (`CAN / Modbus / SunSpec`), Schutzart (`IP54 / IP65`).
 - **Zell- & Sicherheitsnachweise**: Freigegebene Zellchemie (`LFP`), Thermal-Runaway- und Brandschutzkonzept.
 - **Pflichtzertifikate 2027**: `UN38.3`, `IEC 62619`, `EN 62477`, `UL 9540 / UL 1973` (Nordamerika) sowie **EU-Batteriepass (`VO (EU) 2023/1542`, Pflicht ab 18. Feb. 2027)** inkl. CO₂-Fußabdruck und QR-Datenpaket ab >2 kWh.
-- **Gefahrgut & Gewährleistung**: Gefahrgutverpackung Klasse 9, Versand-SOC, Garantiebedingungen und Ersatzteil-SLA.
+- **Gefahrgut & Gewährleistung**: Gefahrgutverpackung Klasse 9, maximaler Ladezustand (State of Charge / SoC) beim Seetransport, Garantiebedingungen und Ersatzteil-SLA.
 
 ## 3. Verbindungselemente, Beschläge & Industriearmaturen
 

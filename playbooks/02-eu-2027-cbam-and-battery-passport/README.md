@@ -7,9 +7,9 @@
 
 ## 1. EU CBAM 2027: Definitive Phase & 50-Tonne Annual Importer Threshold
 
-With the EU Carbon Border Adjustment Mechanism (CBAM) entering its definitive certificate regime (**certificate sales commencing February 2027**, **first annual surrender September 2027**), importers sourcing steel structures, fasteners, flanges, valves, and aluminium extrusions from China must manage two commercial variables:
+With the EU Carbon Border Adjustment Mechanism (CBAM) definitive phase active since **1 January 2026** (**certificate sales commencing February 2027**, **first annual surrender September 2027**), importers sourcing steel structures, fasteners, flanges, valves, and aluminium extrusions from China must manage two commercial variables:
 
-1. **Cumulative 50-Tonne Annual Importer Threshold** (EU Omnibus mass-based simplification): Determines whether your annual EU import volume across in-scope CBAM goods triggers full authorized declarant obligations and certificate surrenders.
+1. **Cumulative 50-Tonne Annual Importer Threshold** (EU Omnibus mass-based simplification for iron/steel, aluminium, cement, and fertilizers — excluding electricity and hydrogen): Determines whether your annual EU import volume across in-scope CBAM goods triggers full authorized declarant obligations and certificate surrenders.
 2. **Verified Actual Emissions vs. EU Default Values**: Relying on punitive EU default emission benchmarks inflates landed cost significantly compared to audited plant-level actual emissions.
 
 ### Four CBAM Clauses to Insert into Every 2027 China Metal RFQ

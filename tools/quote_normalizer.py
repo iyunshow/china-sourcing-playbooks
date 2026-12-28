@@ -95,12 +95,23 @@ def parse_bool(value: str) -> bool:
     return str(value).strip().lower() in {"1", "true", "yes", "y", "ja", "si", "sí"}
 
 
+BASELINE_LABEL = {
+    "en": "Baseline",
+    "zh": "基准最低",
+    "de": "Bestpreis",
+    "es": "Base",
+}
+
+
 def normalize_quotes(
     rows: list[dict[str, str]],
     target_currency: str = "USD",
     fx_to_usd: dict[str, float] | None = None,
     lang: str = "en",
 ) -> list[NormalizedQuote]:
+    norm_lang = "zh" if lang.lower().startswith("zh") else lang.lower()
+    if norm_lang not in HEADERS:
+        raise ValueError(f"Unsupported language: {lang}")
     fx = dict(DEFAULT_FX_TO_USD)
     if fx_to_usd:
         fx.update({k.upper(): float(v) for k, v in fx_to_usd.items()})
@@ -117,17 +128,26 @@ def normalize_quotes(
         if annual_qty <= 0:
             raise ValueError(f"annual_qty must be > 0 for {row['supplier']}")
         moq = int(row["moq"])
-        unit_price = convert_currency(float(row["unit_price"]), src_ccy, target, fx)
-        tooling_total = convert_currency(float(row["tooling_fee"]), src_ccy, target, fx)
+        raw_unit = float(row["unit_price"])
+        raw_tooling = float(row["tooling_fee"])
+        raw_freight = float(row["freight_insurance_per_unit"])
+        duty_pct = float(row["duty_rate_pct"])
+        raw_thc = float(row["dest_thc_customs_per_unit"])
+        lead_days = int(row["lead_time_days"])
+        if any(v < 0 for v in (moq, raw_unit, raw_tooling, raw_freight, duty_pct, raw_thc, lead_days)):
+            raise ValueError(f"Negative numeric field rejected for {row['supplier']}")
+
+        unit_price = convert_currency(raw_unit, src_ccy, target, fx)
+        tooling_total = convert_currency(raw_tooling, src_ccy, target, fx)
         amort_tooling = tooling_total / annual_qty
-        freight_ins = convert_currency(float(row["freight_insurance_per_unit"]), src_ccy, target, fx)
-        duty_rate = float(row["duty_rate_pct"]) / 100.0
-        dest_thc = convert_currency(float(row["dest_thc_customs_per_unit"]), src_ccy, target, fx)
+        freight_ins = convert_currency(raw_freight, src_ccy, target, fx)
+        duty_rate = duty_pct / 100.0
+        dest_thc = convert_currency(raw_thc, src_ccy, target, fx)
 
         dutiable_base = unit_price + amort_tooling + freight_ins
         duty_unit = dutiable_base * duty_rate
-        landed_unit = dutiable_base + duty_unit + dest_thc
-        annual_total = landed_unit * annual_qty
+        landed_unit = round(dutiable_base + duty_unit + dest_thc, 2)
+        annual_total = round(landed_unit * annual_qty, 2)
 
         flag_codes: list[str] = []
         if not parse_bool(row.get("includes_en10204_31", "false")):
@@ -137,7 +157,7 @@ def normalize_quotes(
         if row["incoterm"].strip().upper().startswith("EXW"):
             flag_codes.append("exw_origin_risk")
 
-        flags = [FLAG_TEXT[code][lang] for code in flag_codes] if flag_codes else [FLAG_TEXT["ok"][lang]]
+        flags = [FLAG_TEXT[code][norm_lang] for code in flag_codes] if flag_codes else [FLAG_TEXT["ok"][norm_lang]]
 
         prelim.append(
             {
@@ -152,9 +172,9 @@ def normalize_quotes(
                 "freight_insurance_unit": round(freight_ins, 4),
                 "duty_unit": round(duty_unit, 4),
                 "dest_thc_unit": round(dest_thc, 4),
-                "landed_unit_cost": round(landed_unit, 2),
-                "annual_landed_total": round(annual_total, 2),
-                "lead_time_days": int(row["lead_time_days"]),
+                "landed_unit_cost": landed_unit,
+                "annual_landed_total": annual_total,
+                "lead_time_days": lead_days,
                 "flags": flags,
             }
         )
@@ -168,8 +188,12 @@ def normalize_quotes(
 
 
 def render_output(quotes: list[NormalizedQuote], fmt: str = "markdown", lang: str = "en") -> str:
+    norm_lang = "zh" if lang.lower().startswith("zh") else lang.lower()
     if fmt == "json":
         return json.dumps([asdict(q) for q in quotes], ensure_ascii=False, indent=2)
+
+    if not quotes:
+        return ""
 
     if fmt == "csv":
         buf = io.StringIO()
@@ -183,16 +207,18 @@ def render_output(quotes: list[NormalizedQuote], fmt: str = "markdown", lang: st
         return buf.getvalue().strip()
 
     ccy = quotes[0].target_currency
-    hdr = HEADERS.get(lang, HEADERS["en"])
+    hdr = HEADERS.get(norm_lang, HEADERS["en"])
+    base_lbl = BASELINE_LABEL.get(norm_lang, BASELINE_LABEL["en"])
     if fmt == "markdown":
         lines = [
             f"| {hdr[0]} | {hdr[1]} | {hdr[2]} ({ccy}) | {hdr[3]} ({ccy}) | {hdr[4]} ({ccy}) | {hdr[5]} | {hdr[6]} | {hdr[7]} |",
             "|---|---|---:|---:|---:|---:|---:|---|",
         ]
         for q in quotes:
+            delta_str = base_lbl if q.delta_vs_best_pct == 0.0 else f"+{q.delta_vs_best_pct:.2f}%"
             lines.append(
                 f"| {q.supplier} | {q.incoterm} | {q.landed_unit_cost:,.2f} | {q.amortized_tooling_unit:,.2f} | "
-                f"{q.annual_landed_total:,.2f} | +{q.delta_vs_best_pct:.2f}% | {q.lead_time_days} | {'; '.join(q.flags)} |"
+                f"{q.annual_landed_total:,.2f} | {delta_str} | {q.lead_time_days} | {'; '.join(q.flags)} |"
             )
         return "\n".join(lines)
 
@@ -202,8 +228,9 @@ def render_output(quotes: list[NormalizedQuote], fmt: str = "markdown", lang: st
         "-" * 104,
     ]
     for q in quotes:
+        delta_str = base_lbl if q.delta_vs_best_pct == 0.0 else f"+{q.delta_vs_best_pct:.2f}%"
         lines.append(
-            f"{q.supplier:<34} {q.incoterm:<14} {q.landed_unit_cost:>18,.2f} {f'+{q.delta_vs_best_pct:.2f}%':>14}  {'; '.join(q.flags)}"
+            f"{q.supplier:<34} {q.incoterm:<14} {q.landed_unit_cost:>18,.2f} {delta_str:>14}  {'; '.join(q.flags)}"
         )
     return "\n".join(lines)
 
@@ -216,7 +243,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--target-currency", default="USD", choices=["USD", "EUR", "CNY", "GBP"])
     parser.add_argument("--fx-eur", type=float, default=DEFAULT_FX_TO_USD["EUR"], help="EUR to USD exchange rate.")
     parser.add_argument("--fx-cny", type=float, default=DEFAULT_FX_TO_USD["CNY"], help="CNY to USD exchange rate.")
-    parser.add_argument("--lang", default="en", choices=["en", "zh", "de", "es"])
+    parser.add_argument("--fx-gbp", type=float, default=DEFAULT_FX_TO_USD["GBP"], help="GBP to USD exchange rate.")
+    parser.add_argument("--lang", default="en", choices=["en", "zh", "zh-cn", "de", "es"])
     parser.add_argument("--format", default="markdown", choices=["table", "markdown", "json", "csv"])
     return parser
 
@@ -228,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     fx = dict(DEFAULT_FX_TO_USD)
     fx["EUR"] = args.fx_eur
     fx["CNY"] = args.fx_cny
+    fx["GBP"] = args.fx_gbp
     quotes = normalize_quotes(rows, target_currency=args.target_currency, fx_to_usd=fx, lang=args.lang)
     print(render_output(quotes, fmt=args.format, lang=args.lang))
     return 0

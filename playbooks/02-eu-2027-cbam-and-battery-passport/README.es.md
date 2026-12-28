@@ -7,9 +7,9 @@
 
 ## 1. CBAM de la UE 2027: Fase Definitiva y Umbral Anual de 50 Toneladas
 
-Con el inicio del régimen definitivo del Mecanismo de Ajuste en Frontera por Carbono (CBAM) (**venta de certificados desde febrero de 2027** y **primera entrega anual en septiembre de 2027**), los importadores europeos de estructuras de acero, fijaciones, bridas, válvulas y extrusiones de aluminio provenientes de China deben gestionar dos factores críticos:
+Con el régimen definitivo del Mecanismo de Ajuste en Frontera por Carbono (CBAM) activo desde el **1 de enero de 2026** (**venta de certificados desde febrero de 2027** y **primera entrega anual en septiembre de 2027**), los importadores europeos de estructuras de acero, fijaciones, bridas, válvulas y extrusiones de aluminio provenientes de China deben gestionar dos factores críticos:
 
-1. **Umbral Anual Acumulado de 50 Toneladas por Importador** (simplificación Ómnibus basada en masa): Determina si el volumen importado anual activa las obligaciones plenas de declarante autorizado y entrega de certificados.
+1. **Umbral Anual Acumulado de 50 Toneladas por Importador** (simplificación Ómnibus basada en masa para acero, aluminio, cemento y fertilizantes — excluye electricidad e hidrógeno): Determina si el volumen importado anual activa las obligaciones plenas de declarante autorizado y entrega de certificados.
 2. **Emisiones Reales Verificadas frente a Valores por Defecto de la UE**: Aplicar valores por defecto penaliza el costo puesto en destino; contar con plantas que entreguen emisiones reales auditables ofrece una ventaja competitiva directa.
 
 ### Cuatro Cláusulas CBAM para Toda RFQ de Metales 2027

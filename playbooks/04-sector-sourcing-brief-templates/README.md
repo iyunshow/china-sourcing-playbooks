@@ -20,7 +20,7 @@ Send **one dated, standardized revision** of your sourcing brief to every shortl
 - **System & Electrical Rating**: Rated capacity (`kWh`), nominal voltage, C-rate, inverter/BMS communication protocol (`CAN / Modbus / SunSpec`), enclosure ingress rating (`IP54 / IP65`).
 - **Cell & Pack Traceability**: Approved cell tier/chemistry (`LFP`), thermal runaway & fire suppression compliance.
 - **Mandatory 2027 Certifications**: `UN38.3`, `IEC 62619`, `EN 62477`, `UL 9540 / UL 1973` (North America), plus **EU Battery Passport (`Reg (EU) 2023/1542`, mandatory 18 Feb 2027)** carbon footprint & QR data pack for >2 kWh EU shipments.
-- **Logistics & Warranty**: Dangerous-goods Class 9 DG packaging, sea-freight SOC limit, warranty structure and spare-parts SLA.
+- **Logistics & Warranty**: Dangerous-goods Class 9 DG packaging, sea-freight State of Charge (SoC) limit, warranty structure and spare-parts SLA.
 
 ## 3. Hardware, Fasteners & Industrial Fluid Valves
 

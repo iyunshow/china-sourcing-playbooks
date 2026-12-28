@@ -20,7 +20,7 @@ Envíe **una única revisión fechada y estandarizada** de su *Sourcing Brief* a
 - **Especificación Eléctrica**: Capacidad nominal (`kWh`), tensión nominal, tasa C, protocolo BMS/inversor (`CAN / Modbus / SunSpec`), grado de protección (`IP54 / IP65`).
 - **Celdas y Seguridad Térmica**: Química aprobada (`LFP`), mitigación de fuga térmica y protección contra incendios.
 - **Certificaciones Clave 2027**: `UN38.3`, `IEC 62619`, `EN 62477`, `UL 9540 / UL 1973` (Norteamérica) y **Pasaporte Digital de Baterías UE (`Reglamento 2023/1542`, obligatorio 18 feb. 2027)** para equipos >2 kWh en Europa.
-- **Logística y Garantía**: Embalaje de mercancía peligrosa Clase 9, límite SOC marítimo, garantía y SLA de repuestos.
+- **Logística y Garantía**: Embalaje de mercancía peligrosa Clase 9, límite de estado de carga (State of Charge / SoC) en flete marítimo, garantía y SLA de repuestos.
 
 ## 3. Ferretería Industrial, Fijaciones y Válvulas de Fluidos
 

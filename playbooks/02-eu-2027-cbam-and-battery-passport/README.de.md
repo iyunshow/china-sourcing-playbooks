@@ -7,9 +7,9 @@
 
 ## 1. EU-CBAM 2027: Definitive Phase & 50-Tonnen-Jahresschwelle
 
-Mit dem Übergang des EU-CO₂-Grenzausgleichssystems (CBAM) in die definitive Zertifikatsphase (**Zertifikatsverkauf ab Februar 2027**, **erste jährliche Abgabe im September 2027**) stehen europäische Importeure von Stahlbaukomponenten, Verbindungselementen, Flanschen, Armaturen und Aluminiumprofilen aus China vor zwei entscheidenden Stellhebeln:
+Seit dem **1. Januar 2026** befindet sich das EU-CO₂-Grenzausgleichssystem (CBAM) in der definitiven Phase (**Zertifikatsverkauf ab Februar 2027**, **erste jährliche Abgabe im September 2027**). Europäische Importeure von Stahlbaukomponenten, Verbindungselementen, Flanschen, Armaturen und Aluminiumprofilen aus China stehen vor zwei entscheidenden Stellhebeln:
 
-1. **Kumulative 50-Tonnen-Jahresschwelle je Importeur** (EU-Omnibus-Vereinfachung): Bestimmt, ob das jährliche Einfuhrvolumen CBAM-pflichtiger Warengruppen den Status als zugelassener CBAM-Anmelder und die volle Abgabepflicht auslöst.
+1. **Kumulative 50-Tonnen-Jahresschwelle je Importeur** (EU-Omnibus-Vereinfachung für massenbasierte Warengruppen wie Stahl, Aluminium, Zement und Düngemittel — ohne Strom/Wasserstoff): Bestimmt, ob das jährliche Einfuhrvolumen CBAM-pflichtiger Warengruppen den Status als zugelassener CBAM-Anmelder und die volle Abgabepflicht auslöst.
 2. **Verifizierte Echtemissionen statt EU-Standardwerte**: Die Nutzung pauschaler EU-Standardwerte verteuert die Landed Costs spürbar. Fertiger mit anlagenspezifischen, prüffähigen Echtemissionsdaten bieten einen nachhaltigen Gesamtkostenvorteil.
 
 ### Vier verbindliche CBAM-Klauseln für jede Metall-RFQ 2027
