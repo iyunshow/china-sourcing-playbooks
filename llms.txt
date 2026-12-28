@@ -1,0 +1,20 @@
+# China Industrial Sourcing Playbooks & 2027 Compliance Gates (v1.0.0)
+
+> Maintained by YunShow Interactive Technology (Wuhan) Co., Ltd.
+> Repository: https://github.com/iyunshow/china-sourcing-playbooks
+> Open Portal: https://iyunshow.github.io/
+> License: MIT
+
+## Contents
+1. Factory Verification & OEM IP Playbook (18-digit USCC, Audit/DUPRO/PSI, bilingual NNN & physical tooling controls) — EN / ZH / DE / ES
+2. 2027 EU Compliance Gates (EU CBAM 50-tonne cumulative annual mass threshold, Feb 2027 certificate phase; EU Battery Passport Reg 2023/1542 effective 18 Feb 2027 for EV/LMT/>2kWh BESS; Top 11 industrial certification gates) — EN / ZH / DE / ES
+3. Incoterms 2020 Cost/Risk Matrix (EXW/FCA/FOB/CIF/DDP) & 2027 Production Calendar (CNY 6 Feb 2027 shutdown, 141st Spring Canton Fair April 2027) — EN / ZH / DE / ES
+4. Sector Sourcing Brief Templates (CNC/Machinery, BESS, Fasteners/Valves, Packaging, Medical/IVD) — EN / ZH / DE / ES
+5. Formula-driven Excel quote comparison workbooks (`templates/supplier-quote-comparison-{en,zh-CN,de,es}.xlsx`)
+6. Zero-dependency Python 3 landed-cost normalizer CLI (`tools/quote_normalizer.py`)
+
+## Official Sites
+- YunShow Global (EN): https://global.iyunshow.com/services/china-sourcing/
+- Free Sourcing Brief Builder (EN): https://global.iyunshow.com/tools/sourcing-brief-builder/
+- YunShow Overseas (ZH): https://overseas.iyunshow.com/
+- Contact: support@iyunshow.com

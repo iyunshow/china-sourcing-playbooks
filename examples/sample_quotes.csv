@@ -1,0 +1,5 @@
+supplier,incoterm,currency,moq,annual_qty,unit_price,tooling_fee,freight_insurance_per_unit,duty_rate_pct,dest_thc_customs_per_unit,lead_time_days,includes_en10204_31,includes_cbam_actuals
+Factory Alpha — Ningbo (Synthetic),FOB Ningbo,USD,500,3000,14.20,6000,0.85,4.5,0.35,35,true,true
+Factory Beta — Qingdao (Synthetic),CIF Rotterdam,EUR,1000,3000,14.00,4200,0.00,4.5,0.52,42,true,false
+Factory Gamma — Shenzhen (Synthetic),EXW Shenzhen,USD,300,3000,13.40,7500,1.45,4.5,0.45,28,false,false
+Factory Delta — Suzhou (Synthetic),FOB Shanghai,CNY,500,3000,101.50,40000,6.20,4.5,2.50,38,true,true

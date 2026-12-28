@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you cite these China industrial sourcing playbooks, compliance checklists, or quote normalization tools, please use the metadata below."
+type: software
+title: "China Industrial Sourcing Playbooks, 2027 EU Compliance Gates & Landed-Cost Normalizer"
+version: "1.0.0"
+authors:
+  - name: "YunShow Interactive Technology (Wuhan) Co., Ltd."
+    website: "https://global.iyunshow.com/"
+    email: "support@iyunshow.com"
+    city: "Wuhan"
+    country: "CN"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/iyunshow/china-sourcing-playbooks"
+url: "https://iyunshow.github.io/"
+keywords:
+  - china-sourcing
+  - eu-cbam
+  - battery-passport
+  - incoterms
+  - supplier-audit
+  - landed-cost
+  - industrial-procurement
